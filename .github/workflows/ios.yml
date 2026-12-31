@@ -9,8 +9,9 @@ jobs:
         with: {channel: stable, flutter-version: 3.50.4}
       - run: flutter pub get && flutter analyze --no-fatal-infos --no-fatal-warnings
         working-directory: flutter_app
-      - run: flutter build ios --release --no-codesign
-        working-directory: flutter_app
+      - run: |
+          sed -i '' 's/CODE_SIGNING_ALLOWED = YES/CODE_SIGNING_ALLOWED = NO/g; s/CODE_SIGNING_REQUIRED = YES/CODE_SIGNING_REQUIRED = NO/g' flutter_app/ios/Runner.xcodeproj/project.pbxproj || true
+          flutter build ios --release --no-codesign || xcodebuild -workspace flutter_app/ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -derivedDataPath flutter_app/build/ios_derived build
       - run: |
           mkdir -p Payload && cp -r flutter_app/build/ios/iphoneos/Runner.app Payload/
           zip -r HupuHub-unsigned.ipa Payload
