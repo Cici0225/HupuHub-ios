@@ -1,0 +1,18 @@
+name: iOS unsigned IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, flutter-version: 3.50.4}
+      - run: flutter pub get && flutter analyze --no-fatal-infos --no-fatal-warnings
+        working-directory: flutter_app
+      - run: flutter build ios --release --no-codesign
+        working-directory: flutter_app
+      - run: |
+          mkdir -p Payload && cp -r flutter_app/build/ios/iphoneos/Runner.app Payload/
+          zip -r HupuHub-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: HupuHub-ipa, path: HupuHub-unsigned.ipa}
