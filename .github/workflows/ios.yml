@@ -10,7 +10,6 @@ jobs:
       - run: flutter pub get && flutter analyze --no-fatal-infos --no-fatal-warnings
         working-directory: flutter_app
       - run: |
-          sed -i '' 's/CODE_SIGNING_ALLOWED = YES/CODE_SIGNING_ALLOWED = NO/g; s/CODE_SIGNING_REQUIRED = YES/CODE_SIGNING_REQUIRED = NO/g' ios/Runner.xcodeproj/project.pbxproj || true
           flutter build ios --release --no-codesign --config-only
           xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -derivedDataPath build/ios_derived build
         working-directory: flutter_app
