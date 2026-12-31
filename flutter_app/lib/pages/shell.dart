@@ -190,11 +190,8 @@ class _RootPageState extends State<RootPage> {
                                           ClipRRect(
                                             borderRadius:
                                                 BorderRadius.circular(8),
-                                            child: Image.asset(
-                                              'assets/icon.png',
-                                              width: 36,
-                                              height: 36,
-                                            ),
+                                            child: const Icon(Icons.sports_basketball,
+                                                size: 36),
                                           ),
                                           if (!rail) const SizedBox(width: 10),
                                           if (!rail)

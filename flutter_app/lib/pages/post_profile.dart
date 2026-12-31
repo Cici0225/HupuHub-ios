@@ -1809,7 +1809,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   leading: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child:
-                        Image.asset('assets/icon.png', width: 40, height: 40),
+                        const Icon(Icons.sports_basketball, size: 40),
                   ),
                   title: const Text('HupuHub'),
                   subtitle: const Text(
